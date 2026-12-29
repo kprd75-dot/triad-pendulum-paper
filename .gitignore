@@ -1,0 +1,10 @@
+# Secrets -- never share your own filled-in copy.
+.env
+.env.*
+!.env.example
+
+# Your own trade activity -- not meant to be shared/committed.
+logs/
+
+__pycache__/
+*.pyc

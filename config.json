@@ -1,0 +1,32 @@
+{
+  "_comment": "Triad Pendulum -- PUBLIC PAPER-TRADING BUILD. Three leveraged-ETF triads, each with its own 200DMA pendulum meter and shared budget. Edit here, not in app.py.",
+  "broker": "alpaca",
+  "_broker_note": "This build only supports 'alpaca', and brokers/alpaca.py hard-codes paper trading -- there is no live-money code path in this build at all.",
+  "brokers": {
+    "alpaca": {
+      "_paper_note": "Ignored in this build -- brokers/alpaca.py always trades paper, regardless of what's written here.",
+      "env_file": ".env",
+      "api_key_env": "ALPACA_API_KEY",
+      "api_secret_env": "ALPACA_SECRET_KEY",
+      "_env_note": "Keys are read from these two env vars, loaded from env_file (relative to this folder) at startup. Never typed into the page. Use a PAPER key pair from https://app.alpaca.markets -- a live key pair will simply fail to connect, since this build only talks to the paper endpoint."
+    }
+  },
+  "triads": [
+    {"key": "semis", "name": "Semiconductors", "anchor": "SOXX", "bull": "SOXL", "bear": "SOXS"},
+    {"key": "nasdaq", "name": "Nasdaq-100", "anchor": "QQQ", "bull": "TQQQ", "bear": "SQQQ"},
+    {"key": "sp500", "name": "S&P 500", "anchor": "SPY", "bull": "SPXL", "bear": "SPXS"}
+  ],
+  "ma_period": 200,
+  "leverage_factor": 3,
+  "drag_period": 60,
+  "_drag_note": "drag_period = trading days used to measure realized cost of leverage (expense ratio + financing + slippage combined), by comparing each leveraged leg's actual price path to a theoretical zero-cost daily-compounded path at leverage_factor x its anchor. Applies only to the six leveraged legs below, never to the anchors (SOXX/QQQ/SPY aren't leveraged).",
+  "expense_ratio": {
+    "_comment": "Published annual expense ratios -- approximate, for informational display only.",
+    "SOXL": 0.0094, "SOXS": 0.0108,
+    "TQQQ": 0.0084, "SQQQ": 0.0095,
+    "SPXL": 0.0091, "SPXS": 0.0107
+  },
+  "budget_default": 5000.0,
+  "port": 8795,
+  "refresh_secs": 5
+}

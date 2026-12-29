@@ -1,0 +1,5 @@
+# Core app: no third-party deps (stdlib http.server + json only).
+# This build is Alpaca-only (paper trading, hard-coded).
+
+alpaca-py
+python-dotenv
