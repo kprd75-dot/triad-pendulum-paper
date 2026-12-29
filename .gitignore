@@ -8,3 +8,6 @@ logs/
 
 __pycache__/
 *.pyc
+
+# Your own planning notes -- not meant to go in the public repo.
+posts_draft.md
